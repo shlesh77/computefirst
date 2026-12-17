@@ -35,7 +35,7 @@ def profile(ctx: Ctx) -> Outcome:
     warnings = list(info["warnings"])
     if duplicates:
         warnings.append(f"{duplicates} duplicate rows")
-    with_missing = [c["name"] for c in column_info if c["missing"]]
+    with_missing = [str(c["name"]) for c in column_info if c["missing"]]
     if with_missing:
         warnings.append("missing values in: " + ", ".join(with_missing[:20]))
     result: dict[str, object] = {
