@@ -8,7 +8,7 @@ ComputeFirst is a local-first Claude Code plugin. Deterministic code on your mac
 
 ## Quick start
 
-Requires Python 3.10 or newer.
+Requires Python 3.11 or newer (DuckDB 2.x does not install on 3.10).
 
 ```bash
 python3 -m venv .venv
