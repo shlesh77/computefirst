@@ -52,8 +52,10 @@ Covered by automated tests (see SECURITY.md). Not covered: OS-level sandboxing (
 
 ## Platforms and install methods tested
 
-- Tested: macOS Apple Silicon, Python 3.13.11, editable install in a fresh venv.
-- **Not tested:** macOS Intel, Windows, Linux, Python 3.10–3.12. CI is not configured, so no CI pass is claimed.
+- Tested locally: macOS Apple Silicon, Python 3.13.11, editable install in a fresh venv.
+- CI (GitHub Actions, private repo `shlesh77/computefirst`): matrix of ubuntu-latest, macos-latest, windows-latest × Python 3.11 and 3.13. Results are recorded in the Cross-platform CI section below.
+- **Python 3.10 is not supported.** The first CI run failed on 3.10 because DuckDB 2.x has no 3.10 wheels, so `requires-python` is now `>=3.11`.
+- **Not tested:** macOS Intel, Python 3.12 (not in the CI matrix).
 
 ## Host integration
 
@@ -64,13 +66,21 @@ Covered by automated tests (see SECURITY.md). Not covered: OS-level sandboxing (
 ## Known gaps and blockers for release
 
 1. No real host measurement of tokens or savings (requires your approval for any paid or external runs).
-2. No cross-platform CI run.
+2. CI results are not yet final for every job (see Cross-platform CI).
 3. Plugin installation in Claude Code not exercised end to end.
-4. `mypy` not run. Ruff passes.
-5. Name availability for "ComputeFirst" not checked.
-6. No vulnerability scan of dependencies.
+4. mypy: passes on `src/computefirst` (one fix applied). Ruff passes.
+5. Name search: `shlesh77/computefirst` is our private repo. Other public GitHub repositories also use the name (`321zz321/computefirst-skill`, `api-evangelist/computefirst-net`). Trademark status not checked.
+6. `pip-audit` on the development environment reported no known vulnerabilities (2026-12-17).
 7. Cached workbook formulas are never recalculated; formulas without cached values are reported and returned empty.
+
+## Cross-platform CI
+
+Run history for the private repository (GitHub Actions, `ci.yml`):
+
+- Run 49966461136 (initial commit): Python 3.13 passed on macOS, Windows and Ubuntu. Python 3.10 failed on all three (DuckDB 2.x has no 3.10 wheels).
+- Run 49968147854 (Python floor 3.11): Python 3.11 failed on install because `scipy>=1.18.1` and `ruff>=0.17` require 3.12+ and `pip-licenses` has no 3.11 wheel.
+- Run 49970116450 (lowered floors, dev extra without pip-licenses): Python 3.11 and 3.13 passed on Ubuntu and Windows. The two macOS jobs were still queued when this report was written; see the final status in the repository's Actions tab.
 
 ## Release readiness
 
-**Not ready for public release.** Ready for local use and review as an alpha. Publishing requires your explicit authorization and items 1, 2, 3 and 6 above.
+**Not ready for public release.** The private repository is published and CI is running. Remaining before any public release: item 1 (real token measurement), item 3 (plugin installation end to end, tested once earlier and uninstalled), and a final CI pass on macOS. The package remains alpha (0.1.0).
