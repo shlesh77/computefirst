@@ -1,0 +1,6 @@
+{
+  "name": "computefirst",
+  "version": "0.1.0",
+  "description": "Local-first computation for Claude Code: inspect files, query CSV/Excel/Parquet, extract PDF/DOCX text, exact math and statistics without sending raw data to the model.",
+  "license": "MIT"
+}

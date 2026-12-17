@@ -1,0 +1,7 @@
+{
+  "name": "computefirst-local",
+  "owner": { "name": "ComputeFirst contributors" },
+  "plugins": [
+    { "name": "computefirst", "source": "./", "description": "Local computation for Claude Code (v0.1, local marketplace only)." }
+  ]
+}

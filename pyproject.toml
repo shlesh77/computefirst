@@ -1,0 +1,41 @@
+[build-system]
+requires = ["hatchling>=1.21"]
+build-backend = "hatchling.build"
+
+[project]
+name = "computefirst"
+version = "0.1.0"
+description = "Local-first computation for Claude Code: inspect files, query data, extract documents, solve math and run statistics without sending raw data to the model."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = [
+  "duckdb>=2.0.1",
+  "openpyxl>=3.1.5",
+  "pypdf>=7.4.0",
+  "pdfplumber>=0.11.11",
+  "python-docx>=1.2.0",
+  "sympy>=1.14.0",
+  "mcp>=1.30,<2",
+]
+
+[project.optional-dependencies]
+stats = ["scipy>=1.18.1", "statsmodels>=0.15.0"]
+dev = ["pytest>=9.2", "ruff>=0.17", "pip-licenses>=6.0"]
+
+[project.scripts]
+computefirst = "computefirst.cli:console"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/computefirst"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501"]

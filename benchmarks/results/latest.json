@@ -1,0 +1,63 @@
+{
+  "repeats": 5,
+  "note": "token figures are estimates (chars/4); no host usage measured",
+  "tasks": {
+    "groupby_100k_rows": {
+      "computefirst": {
+        "wall_s_median": 0.279,
+        "wall_s_range": [
+          0.278,
+          0.282
+        ],
+        "response_chars": 639,
+        "response_tokens_estimate_chars_div_4": 160,
+        "ok": true
+      },
+      "baseline_script": {
+        "wall_s_median": 0.111,
+        "wall_s_range": [
+          0.11,
+          0.111
+        ],
+        "response_chars": 218,
+        "response_tokens_estimate_chars_div_4": 54,
+        "ok": true
+      }
+    },
+    "ols_5k_rows": {
+      "computefirst": {
+        "wall_s_median": 1.222,
+        "wall_s_range": [
+          1.218,
+          1.246
+        ],
+        "response_chars": 840,
+        "response_tokens_estimate_chars_div_4": 210,
+        "ok": true
+      },
+      "baseline_script": {
+        "wall_s_median": 0.058,
+        "wall_s_range": [
+          0.057,
+          0.059
+        ],
+        "response_chars": 62,
+        "response_tokens_estimate_chars_div_4": 16,
+        "ok": true
+      }
+    },
+    "symbolic_solve": {
+      "computefirst": {
+        "wall_s_median": 0.237,
+        "wall_s_range": [
+          0.237,
+          0.238
+        ],
+        "response_chars": 379,
+        "response_tokens_estimate_chars_div_4": 95,
+        "ok": true
+      }
+    }
+  },
+  "help_listing_chars": 1628
+}
